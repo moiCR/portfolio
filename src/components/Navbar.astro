@@ -18,7 +18,7 @@ const iconButton =
 	'flex h-8 w-8 items-center justify-center rounded-full text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white';
 ---
 
-<header class="sticky top-0 z-50 w-full px-4 py-4 sm:px-6">
+<header class="fixed inset-x-0 top-0 z-50 w-full px-4 py-4 sm:px-6">
 	<!-- Desenfoque gaussiano suave detrás de todo el navbar -->
 	<div
 		aria-hidden="true"
@@ -318,11 +318,8 @@ const iconButton =
 	};
 
 	let isScrolled = false;
-	const updateScrollState = () => {
+	const setScrolled = (nextScrolled: boolean) => {
 		if (!nav) return;
-		const y = window.scrollY;
-		const nextScrolled = isScrolled ? y > 24 : y > 48;
-
 		if (nextScrolled !== isScrolled || nav.dataset.scrolled !== String(nextScrolled)) {
 			isScrolled = nextScrolled;
 			nav.dataset.scrolled = isScrolled ? 'true' : 'false';
@@ -333,11 +330,23 @@ const iconButton =
 		}
 	};
 
+	const updateScrollState = () => {
+		const y = window.scrollY;
+		setScrolled(isScrolled ? y > 24 : y > 48);
+	};
+
 	syncLabels();
 	measureNavbar();
-	updateScrollState();
 
-	window.addEventListener('scroll', updateScrollState, { passive: true });
+	window.addEventListener('portfolio:section-change', (event) => {
+		const detail = (event as CustomEvent<{ index?: number }>).detail;
+		setScrolled((detail?.index ?? 0) > 0);
+	});
+
+	if (!document.getElementById('phase-viewport')) {
+		updateScrollState();
+		window.addEventListener('scroll', updateScrollState, { passive: true });
+	}
 
 	if (typeof ResizeObserver !== 'undefined' && nav) {
 		const ro = new ResizeObserver(() => measureNavbar());
