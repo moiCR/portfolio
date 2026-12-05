@@ -189,10 +189,8 @@ import Skills from '../components/Skills.astro';
 
 		const brandLink = document.getElementById('nav-brand-link');
 		brandLink?.addEventListener('click', (event) => {
-			if (window.location.pathname === '/') {
-				event.preventDefault();
-				goTo(0);
-			}
+			event.preventDefault();
+			goTo(0);
 		});
 
 		emitPhase();
