@@ -1,0 +1,100 @@
+---
+interface SkillGroup {
+	labelEs: string;
+	labelEn: string;
+	items: string[];
+}
+
+const groups: SkillGroup[] = [
+	{
+		labelEs: 'Lenguajes',
+		labelEn: 'Languages',
+		items: ['Rust', 'Java', 'Go', 'JavaScript', 'TypeScript'],
+	},
+	{
+		labelEs: 'Frameworks',
+		labelEn: 'Frameworks',
+		items: ['Tauri', 'GPUI', 'Tailwind CSS', 'React'],
+	},
+	{
+		labelEs: 'Sistemas Operativos',
+		labelEn: 'Operating Systems',
+		items: ['Linux', 'Windows'],
+	},
+];
+---
+
+<section id="skills" class="flex h-dvh w-full shrink-0 flex-col overflow-y-auto px-6 py-24 sm:px-10">
+	<div class="mx-auto my-auto w-full max-w-2xl">
+		<h2
+			data-skills-i18n
+			data-es="Habilidades"
+			data-en="Skills"
+			class="font-cursive text-4xl leading-tight font-bold tracking-wide text-zinc-900 sm:text-5xl dark:text-zinc-50"
+		>
+			Habilidades
+		</h2>
+
+		<div
+			class="mt-8 divide-y divide-zinc-200/80 border-y border-zinc-200/80 dark:divide-zinc-800/80 dark:border-zinc-800/80"
+		>
+			{
+				groups.map((group) => (
+					<div class="grid grid-cols-1 gap-3 py-6 sm:grid-cols-[11rem_1fr] sm:items-baseline">
+						<h3
+							data-skills-i18n
+							data-es={group.labelEs}
+							data-en={group.labelEn}
+							class="text-xs font-medium tracking-[0.14em] text-zinc-400 uppercase dark:text-zinc-500"
+						>
+							{group.labelEs}
+						</h3>
+
+						<p class="flex flex-wrap items-center gap-x-3 gap-y-2 text-base font-medium text-zinc-900 sm:text-lg dark:text-zinc-100">
+							{group.items.map((item, index) => (
+								<>
+									{index > 0 && (
+										<span
+											aria-hidden="true"
+											class="text-zinc-300 dark:text-zinc-700"
+										>
+											/
+										</span>
+									)}
+									<span>{item}</span>
+								</>
+							))}
+						</p>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<script>
+	const skillsSection = document.getElementById('skills');
+	const skillNodes = skillsSection?.querySelectorAll<HTMLElement>('[data-skills-i18n]');
+
+	const syncSkillsLang = (lang?: string) => {
+		if (!skillNodes?.length) return;
+		const resolved =
+			lang === 'en' || document.documentElement.dataset.lang === 'en'
+				? 'en'
+				: 'es';
+
+		skillNodes.forEach((node) => {
+			const nextText = resolved === 'en' ? node.dataset.en : node.dataset.es;
+			if (nextText) {
+				node.textContent = nextText;
+			}
+		});
+	};
+
+	syncSkillsLang();
+
+	window.addEventListener('portfolio:lang-change', (event) => {
+		const detail = (event as CustomEvent<{ lang?: string }>).detail;
+		syncSkillsLang(detail?.lang);
+	});
+</script>
