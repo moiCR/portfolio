@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<style>
+		.dock {
+			fill: #ffffff;
+			stroke: #e4e4e7;
+		}
+		.letter {
+			stroke: #18181b;
+		}
+		@media (prefers-color-scheme: dark) {
+			.dock {
+				fill: #18181b;
+				stroke: #27272a;
+			}
+			.letter {
+				stroke: #fafafa;
+			}
+		}
+	</style>
+	<rect class="dock" x="3" y="3" width="58" height="58" rx="18" stroke-width="2" />
+	<path
+		class="letter"
+		d="M12 43c3 3 6-1 8-9l3-14c1-4 3-4 4 0l4 18c1 3 2 3 4-1l8-17c2-4 4-3 4 1l-2 20c-.5 4 3 5 7 1"
+		fill="none"
+		stroke-width="4.5"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+	/>
+</svg>
