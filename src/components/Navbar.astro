@@ -1,6 +1,365 @@
-<nav class="h-32 p-2">
-    
-</nav>
+---
+interface Props {
+	githubUrl?: string;
+	linkedinUrl?: string;
+	brandName?: string;
+}
+
+const {
+	githubUrl = 'https://github.com/moiCR',
+	linkedinUrl = 'https://www.linkedin.com/in/mois%C3%A9s-marenco-88a201327/',
+	brandName = 'Moisés',
+} = Astro.props;
+
+const dockBase =
+	'inline-flex h-11 items-center rounded-full border border-zinc-200/80 bg-white/75 px-1.5 shadow-sm shadow-zinc-900/5 backdrop-blur-md transition-colors dark:border-zinc-800/80 dark:bg-zinc-900/75 dark:shadow-black/20';
+
+const iconButton =
+	'flex h-8 w-8 items-center justify-center rounded-full text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white';
+---
+
+<header class="sticky top-0 z-50 w-full px-4 py-4 sm:px-6">
+	<nav
+		id="navbar"
+		data-scrolled="false"
+		aria-label="Navegación principal"
+		class="nav-root relative mx-auto grid max-w-5xl grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4"
+	>
+		<!-- Fondo unificado del dock al hacer scroll -->
+		<div
+			id="nav-merged-bg"
+			aria-hidden="true"
+			class="nav-merged-bg pointer-events-none absolute top-1/2 left-1/2 z-0 h-11 rounded-full border border-zinc-200/80 bg-white/80 shadow-md shadow-zinc-900/10 backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-900/80 dark:shadow-black/40"
+		></div>
+
+		<!-- Separador central al unirse los docks -->
+		<span
+			id="nav-merge-divider"
+			aria-hidden="true"
+			class="nav-merge-divider pointer-events-none absolute top-1/2 left-1/2 z-10 h-4 w-px bg-zinc-200 dark:bg-zinc-800"
+		></span>
+
+		<div id="nav-left" class={`nav-side-dock nav-left relative z-10 ${dockBase} justify-self-start gap-1`}>
+			<a
+				href={githubUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label="GitHub"
+				title="GitHub"
+				class={iconButton}
+			>
+				<svg
+					class="h-5 w-5"
+					viewBox="0 0 24 24"
+					fill="currentColor"
+					aria-hidden="true"
+				>
+					<path
+						fill-rule="evenodd"
+						clip-rule="evenodd"
+						d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+					/>
+				</svg>
+			</a>
+
+			<a
+				href={linkedinUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label="LinkedIn"
+				title="LinkedIn"
+				class={iconButton}
+			>
+				<svg
+					class="h-5 w-5"
+					viewBox="0 0 24 24"
+					fill="currentColor"
+					aria-hidden="true"
+				>
+					<path
+						d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"
+					/>
+				</svg>
+			</a>
+		</div>
+
+		<div id="nav-center" class={`nav-center relative z-10 ${dockBase} justify-self-center px-5`}>
+			<a
+				id="nav-brand-link"
+				href="/"
+				aria-label="Inicio"
+				class="font-cursive text-2xl leading-none font-bold tracking-wide text-zinc-900 transition-opacity hover:opacity-80 sm:text-[1.75rem] dark:text-zinc-50"
+			>
+				{brandName}
+			</a>
+		</div>
+
+		<div id="nav-right" class={`nav-side-dock nav-right relative z-10 ${dockBase} justify-self-end gap-1`}>
+			<button
+				id="theme-toggle"
+				type="button"
+				aria-label="Cambiar tema"
+				title="Cambiar tema"
+				class={`${iconButton} cursor-pointer`}
+			>
+				<!-- Sol (visible en modo oscuro) -->
+				<svg
+					class="hidden h-4.5 w-4.5 dark:block"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<circle cx="12" cy="12" r="4" />
+					<path d="M12 2v2" />
+					<path d="M12 20v2" />
+					<path d="m4.93 4.93 1.41 1.41" />
+					<path d="m17.66 17.66 1.41 1.41" />
+					<path d="M2 12h2" />
+					<path d="M20 12h2" />
+					<path d="m6.34 17.66-1.41 1.41" />
+					<path d="m19.07 4.93-1.41 1.41" />
+				</svg>
+
+				<svg
+					class="block h-4.5 w-4.5 dark:hidden"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+				</svg>
+			</button>
+
+			<span class="h-4 w-px bg-zinc-200 dark:bg-zinc-800" aria-hidden="true"></span>
+
+			<button
+				id="lang-toggle"
+				type="button"
+				aria-label="Cambiar idioma"
+				title="Cambiar idioma"
+				class="flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold tracking-wider text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+			>
+				<svg
+					class="h-4 w-4"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<circle cx="12" cy="12" r="10" />
+					<path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+					<path d="M2 12h20" />
+				</svg>
+				<span id="lang-label">ES</span>
+			</button>
+		</div>
+	</nav>
+</header>
 
 <style>
+	.nav-merged-bg {
+		width: var(--nav-merged-w, 12.5rem);
+		opacity: 0;
+		transform: translate3d(-50%, -50%, 0) scale(0.92);
+		transition:
+			opacity 320ms ease,
+			transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+			width 320ms ease;
+	}
+
+	.nav-root[data-scrolled='true'] .nav-merged-bg {
+		opacity: 1;
+		transform: translate3d(-50%, -50%, 0) scale(1);
+	}
+
+	.nav-merge-divider {
+		opacity: 0;
+		transform: translate3d(calc(-50% + var(--nav-divider-x, 0px)), -50%, 0) scaleY(0.4);
+		transition:
+			opacity 260ms ease 120ms,
+			transform 360ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+	}
+
+	.nav-root[data-scrolled='true'] .nav-merge-divider {
+		opacity: 1;
+		transform: translate3d(calc(-50% + var(--nav-divider-x, 0px)), -50%, 0) scaleY(1);
+	}
+
+	.nav-side-dock {
+		transform: translate3d(0, 0, 0);
+		transition:
+			transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+			background-color 280ms ease,
+			border-color 280ms ease,
+			box-shadow 280ms ease;
+		will-change: transform;
+	}
+
+	.nav-root[data-scrolled='true'] .nav-side-dock {
+		background-color: transparent;
+		border-color: transparent;
+		box-shadow: none;
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	.nav-root[data-scrolled='true'] .nav-left {
+		transform: translate3d(var(--nav-dx-left, 0px), 0, 0);
+	}
+
+	.nav-root[data-scrolled='true'] .nav-right {
+		transform: translate3d(var(--nav-dx-right, 0px), 0, 0);
+	}
+
+	.nav-center {
+		opacity: 1;
+		transform: scale(1);
+		transition:
+			opacity 240ms ease,
+			transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.nav-root[data-scrolled='true'] .nav-center {
+		opacity: 0;
+		transform: scale(0.75);
+		pointer-events: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.nav-merged-bg,
+		.nav-merge-divider,
+		.nav-side-dock,
+		.nav-center {
+			transition-duration: 0.01ms !important;
+		}
+	}
 </style>
+
+<script>
+	const root = document.documentElement;
+	const nav = document.getElementById('navbar');
+	const leftDock = document.getElementById('nav-left');
+	const rightDock = document.getElementById('nav-right');
+	const brandLink = document.getElementById('nav-brand-link');
+	const themeToggle = document.getElementById('theme-toggle');
+	const langToggle = document.getElementById('lang-toggle');
+	const langLabel = document.getElementById('lang-label');
+
+	const getLang = (): 'es' | 'en' =>
+		root.dataset.lang === 'en' ? 'en' : 'es';
+
+	const syncLabels = () => {
+		const lang = getLang();
+		const isDark = root.classList.contains('dark');
+
+		if (langLabel) {
+			langLabel.textContent = lang.toUpperCase();
+		}
+
+		if (themeToggle) {
+			const themeText =
+				lang === 'es'
+					? isDark
+						? 'Cambiar a tema claro'
+						: 'Cambiar a tema oscuro'
+					: isDark
+						? 'Switch to light theme'
+						: 'Switch to dark theme';
+			themeToggle.setAttribute('aria-label', themeText);
+			themeToggle.setAttribute('title', themeText);
+		}
+
+		if (langToggle) {
+			const langText =
+				lang === 'es' ? 'Cambiar idioma a inglés' : 'Switch language to Spanish';
+			langToggle.setAttribute('aria-label', langText);
+			langToggle.setAttribute('title', langText);
+		}
+	};
+
+	const measureNavbar = () => {
+		if (!nav || !leftDock || !rightDock) return;
+		const navWidth = nav.clientWidth;
+		const leftW = leftDock.offsetWidth;
+		const rightW = rightDock.offsetWidth;
+		const gapW = 9;
+		const mergedW = leftW + gapW + rightW;
+		const dx = Math.max(0, (navWidth - mergedW) / 2);
+		const dividerX = (leftW - rightW) / 2;
+
+		nav.style.setProperty('--nav-dx-left', `${dx}px`);
+		nav.style.setProperty('--nav-dx-right', `${-dx}px`);
+		nav.style.setProperty('--nav-merged-w', `${mergedW}px`);
+		nav.style.setProperty('--nav-divider-x', `${dividerX}px`);
+	};
+
+	let isScrolled = false;
+	const updateScrollState = () => {
+		if (!nav) return;
+		const y = window.scrollY;
+		const nextScrolled = isScrolled ? y > 24 : y > 48;
+
+		if (nextScrolled !== isScrolled || nav.dataset.scrolled !== String(nextScrolled)) {
+			isScrolled = nextScrolled;
+			nav.dataset.scrolled = isScrolled ? 'true' : 'false';
+			if (brandLink) {
+				brandLink.tabIndex = isScrolled ? -1 : 0;
+				brandLink.setAttribute('aria-hidden', String(isScrolled));
+			}
+		}
+	};
+
+	syncLabels();
+	measureNavbar();
+	updateScrollState();
+
+	window.addEventListener('scroll', updateScrollState, { passive: true });
+
+	if (typeof ResizeObserver !== 'undefined' && nav) {
+		const ro = new ResizeObserver(() => measureNavbar());
+		ro.observe(nav);
+	} else {
+		window.addEventListener('resize', measureNavbar, { passive: true });
+	}
+
+	themeToggle?.addEventListener('click', () => {
+		const isDark = root.classList.toggle('dark');
+		const next = isDark ? 'dark' : 'light';
+
+		try {
+			localStorage.setItem('theme', next);
+		} catch {}
+
+		syncLabels();
+		window.dispatchEvent(
+			new CustomEvent('portfolio:theme-change', { detail: { theme: next } })
+		);
+	});
+
+	langToggle?.addEventListener('click', () => {
+		const next = getLang() === 'es' ? 'en' : 'es';
+		root.lang = next;
+		root.dataset.lang = next;
+
+		try {
+			localStorage.setItem('lang', next);
+		} catch {}
+
+		syncLabels();
+		measureNavbar();
+		window.dispatchEvent(
+			new CustomEvent('portfolio:lang-change', { detail: { lang: next } })
+		);
+	});
+</script>

@@ -1,23 +1,47 @@
+---
+import '../styles/global.css';
+---
+
 <!doctype html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap"
+		/>
 		<title>Moisés Marenco</title>
+		<script is:inline>
+			(() => {
+				let theme = null;
+				let lang = null;
+				try {
+					theme = localStorage.getItem('theme');
+					lang = localStorage.getItem('lang');
+				} catch {}
+
+				const resolvedTheme =
+					theme === 'dark' || theme === 'light'
+						? theme
+						: window.matchMedia('(prefers-color-scheme: dark)').matches
+							? 'dark'
+							: 'light';
+
+				document.documentElement.classList.toggle('dark', resolvedTheme === 'dark');
+
+				const resolvedLang = lang === 'es' || lang === 'en' ? lang : 'es';
+				document.documentElement.lang = resolvedLang;
+				document.documentElement.dataset.lang = resolvedLang;
+			})();
+		</script>
 	</head>
-	<body>
+	<body class="min-h-dvh w-full bg-zinc-50 text-zinc-900 antialiased transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-100">
 		<slot />
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100dvw;
-		height: 100dvh;
-	}
-</style>

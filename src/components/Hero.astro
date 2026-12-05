@@ -1,0 +1,396 @@
+---
+interface Props {
+	title?: string;
+	subtitleEs?: string;
+	subtitleEn?: string;
+}
+
+const {
+	title = 'Full Stack Developer',
+	subtitleEs = 'Ingeniero en Sistemas',
+	subtitleEn = 'Systems Engineer',
+} = Astro.props;
+---
+
+<section class="flex h-[calc(100dvh-4.75rem)] min-h-104 w-full items-center justify-center px-4 pb-4 sm:px-6 sm:pb-6">
+	<!-- Marco estilo dock coherente con el Navbar -->
+	<div
+		class="mx-auto h-full w-full rounded-4xl border border-zinc-200/80 bg-white/75 p-1.5 shadow-sm shadow-zinc-900/5 backdrop-blur-md transition-colors duration-300 sm:rounded-[2.5rem] dark:border-zinc-800/80 dark:bg-zinc-900/75 dark:shadow-black/30"
+	>
+		<div
+			class="hero-clouds relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-[1.6rem] bg-zinc-100/90 px-6 text-center transition-colors duration-300 sm:rounded-[2.1rem] dark:bg-zinc-950/85"
+		>
+			<div
+				aria-hidden="true"
+				class="pointer-events-none absolute inset-0 overflow-hidden select-none"
+			>
+				<svg
+					class="pixel-cloud pixel-drift-right absolute top-[7%] left-[4%] w-36 opacity-90 sm:top-[8%] sm:left-[6%] sm:w-52 lg:w-60"
+					viewBox="0 0 24 11"
+					shape-rendering="crispEdges"
+				>
+					<rect x="9" y="0" width="5" height="1" fill="var(--cloud-hi)" />
+					<rect x="7" y="1" width="2" height="1" fill="var(--cloud-hi)" />
+					<rect x="9" y="1" width="6" height="1" fill="var(--cloud-body)" />
+					<rect x="15" y="1" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="5" y="2" width="2" height="1" fill="var(--cloud-hi)" />
+					<rect x="7" y="2" width="10" height="1" fill="var(--cloud-body)" />
+					<rect x="17" y="2" width="2" height="1" fill="var(--cloud-hi)" />
+					<rect x="3" y="3" width="2" height="1" fill="var(--cloud-hi)" />
+					<rect x="5" y="3" width="14" height="1" fill="var(--cloud-body)" />
+					<rect x="19" y="3" width="2" height="1" fill="var(--cloud-hi)" />
+					<rect x="2" y="4" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="3" y="4" width="18" height="1" fill="var(--cloud-body)" />
+					<rect x="21" y="4" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="1" y="5" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="2" y="5" width="20" height="1" fill="var(--cloud-body)" />
+					<rect x="22" y="5" width="1" height="1" fill="var(--cloud-shadow)" />
+					<rect x="1" y="6" width="21" height="1" fill="var(--cloud-body)" />
+					<rect x="22" y="6" width="1" height="1" fill="var(--cloud-shadow)" />
+					<rect x="1" y="7" width="2" height="1" fill="var(--cloud-shadow)" />
+					<rect x="3" y="7" width="17" height="1" fill="var(--cloud-body)" />
+					<rect x="20" y="7" width="3" height="1" fill="var(--cloud-shadow)" />
+					<rect x="2" y="8" width="4" height="1" fill="var(--cloud-shadow)" />
+					<rect x="6" y="8" width="11" height="1" fill="var(--cloud-body)" />
+					<rect x="17" y="8" width="5" height="1" fill="var(--cloud-shadow)" />
+					<rect x="3" y="9" width="18" height="1" fill="var(--cloud-shadow)" />
+					<rect x="4" y="10" width="16" height="1" fill="var(--cloud-deep)" />
+				</svg>
+
+				<svg
+					class="pixel-cloud pixel-drift-left-slow absolute top-[11%] left-[56%] hidden w-28 opacity-70 sm:block lg:w-36"
+					viewBox="0 0 14 7"
+					shape-rendering="crispEdges"
+				>
+					<rect x="5" y="0" width="4" height="1" fill="var(--cloud-hi)" />
+					<rect x="3" y="1" width="2" height="1" fill="var(--cloud-hi)" />
+					<rect x="5" y="1" width="4" height="1" fill="var(--cloud-body)" />
+					<rect x="9" y="1" width="2" height="1" fill="var(--cloud-hi)" />
+					<rect x="2" y="2" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="3" y="2" width="8" height="1" fill="var(--cloud-body)" />
+					<rect x="11" y="2" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="1" y="3" width="11" height="1" fill="var(--cloud-body)" />
+					<rect x="12" y="3" width="1" height="1" fill="var(--cloud-shadow)" />
+					<rect x="1" y="4" width="2" height="1" fill="var(--cloud-shadow)" />
+					<rect x="3" y="4" width="7" height="1" fill="var(--cloud-body)" />
+					<rect x="10" y="4" width="3" height="1" fill="var(--cloud-shadow)" />
+					<rect x="2" y="5" width="10" height="1" fill="var(--cloud-shadow)" />
+					<rect x="3" y="6" width="8" height="1" fill="var(--cloud-deep)" />
+				</svg>
+
+				<svg
+					class="pixel-cloud pixel-drift-left absolute top-[9%] right-[5%] w-32 opacity-85 sm:top-[12%] sm:right-[7%] sm:w-48 lg:w-56"
+					viewBox="0 0 20 9"
+					shape-rendering="crispEdges"
+				>
+					<rect x="5" y="0" width="4" height="1" fill="var(--cloud-hi)" />
+					<rect x="3" y="1" width="2" height="1" fill="var(--cloud-hi)" />
+					<rect x="5" y="1" width="5" height="1" fill="var(--cloud-body)" />
+					<rect x="12" y="1" width="3" height="1" fill="var(--cloud-hi)" />
+					<rect x="2" y="2" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="3" y="2" width="8" height="1" fill="var(--cloud-body)" />
+					<rect x="11" y="2" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="12" y="2" width="4" height="1" fill="var(--cloud-body)" />
+					<rect x="16" y="2" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="1" y="3" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="2" y="3" width="15" height="1" fill="var(--cloud-body)" />
+					<rect x="17" y="3" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="1" y="4" width="17" height="1" fill="var(--cloud-body)" />
+					<rect x="18" y="4" width="1" height="1" fill="var(--cloud-shadow)" />
+					<rect x="1" y="5" width="2" height="1" fill="var(--cloud-shadow)" />
+					<rect x="3" y="5" width="13" height="1" fill="var(--cloud-body)" />
+					<rect x="16" y="5" width="3" height="1" fill="var(--cloud-shadow)" />
+					<rect x="1" y="6" width="3" height="1" fill="var(--cloud-shadow)" />
+					<rect x="4" y="6" width="10" height="1" fill="var(--cloud-body)" />
+					<rect x="14" y="6" width="4" height="1" fill="var(--cloud-shadow)" />
+					<rect x="2" y="7" width="16" height="1" fill="var(--cloud-shadow)" />
+					<rect x="3" y="8" width="14" height="1" fill="var(--cloud-deep)" />
+				</svg>
+
+				<svg
+					class="pixel-cloud pixel-drift-right-slow absolute top-[18%] left-[32%] hidden w-24 opacity-65 md:block lg:w-32"
+					viewBox="0 0 14 7"
+					shape-rendering="crispEdges"
+				>
+					<rect x="5" y="0" width="4" height="1" fill="var(--cloud-hi)" />
+					<rect x="3" y="1" width="2" height="1" fill="var(--cloud-hi)" />
+					<rect x="5" y="1" width="4" height="1" fill="var(--cloud-body)" />
+					<rect x="9" y="1" width="2" height="1" fill="var(--cloud-hi)" />
+					<rect x="2" y="2" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="3" y="2" width="8" height="1" fill="var(--cloud-body)" />
+					<rect x="11" y="2" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="1" y="3" width="11" height="1" fill="var(--cloud-body)" />
+					<rect x="12" y="3" width="1" height="1" fill="var(--cloud-shadow)" />
+					<rect x="1" y="4" width="2" height="1" fill="var(--cloud-shadow)" />
+					<rect x="3" y="4" width="7" height="1" fill="var(--cloud-body)" />
+					<rect x="10" y="4" width="3" height="1" fill="var(--cloud-shadow)" />
+					<rect x="2" y="5" width="10" height="1" fill="var(--cloud-shadow)" />
+					<rect x="3" y="6" width="8" height="1" fill="var(--cloud-deep)" />
+				</svg>
+
+				<svg
+					class="pixel-cloud pixel-drift-left-slow absolute top-[44%] -left-6 w-32 opacity-75 sm:left-[2%] sm:w-44 lg:w-52"
+					viewBox="0 0 20 9"
+					shape-rendering="crispEdges"
+				>
+					<rect x="5" y="0" width="4" height="1" fill="var(--cloud-hi)" />
+					<rect x="3" y="1" width="2" height="1" fill="var(--cloud-hi)" />
+					<rect x="5" y="1" width="5" height="1" fill="var(--cloud-body)" />
+					<rect x="12" y="1" width="3" height="1" fill="var(--cloud-hi)" />
+					<rect x="2" y="2" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="3" y="2" width="8" height="1" fill="var(--cloud-body)" />
+					<rect x="11" y="2" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="12" y="2" width="4" height="1" fill="var(--cloud-body)" />
+					<rect x="16" y="2" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="1" y="3" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="2" y="3" width="15" height="1" fill="var(--cloud-body)" />
+					<rect x="17" y="3" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="1" y="4" width="17" height="1" fill="var(--cloud-body)" />
+					<rect x="18" y="4" width="1" height="1" fill="var(--cloud-shadow)" />
+					<rect x="1" y="5" width="2" height="1" fill="var(--cloud-shadow)" />
+					<rect x="3" y="5" width="13" height="1" fill="var(--cloud-body)" />
+					<rect x="16" y="5" width="3" height="1" fill="var(--cloud-shadow)" />
+					<rect x="1" y="6" width="3" height="1" fill="var(--cloud-shadow)" />
+					<rect x="4" y="6" width="10" height="1" fill="var(--cloud-body)" />
+					<rect x="14" y="6" width="4" height="1" fill="var(--cloud-shadow)" />
+					<rect x="2" y="7" width="16" height="1" fill="var(--cloud-shadow)" />
+					<rect x="3" y="8" width="14" height="1" fill="var(--cloud-deep)" />
+				</svg>
+
+				<svg
+					class="pixel-cloud pixel-drift-right-slow absolute top-[46%] -right-6 w-36 opacity-80 sm:right-[2%] sm:w-48 lg:w-56"
+					viewBox="0 0 24 11"
+					shape-rendering="crispEdges"
+				>
+					<rect x="9" y="0" width="5" height="1" fill="var(--cloud-hi)" />
+					<rect x="7" y="1" width="2" height="1" fill="var(--cloud-hi)" />
+					<rect x="9" y="1" width="6" height="1" fill="var(--cloud-body)" />
+					<rect x="15" y="1" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="5" y="2" width="2" height="1" fill="var(--cloud-hi)" />
+					<rect x="7" y="2" width="10" height="1" fill="var(--cloud-body)" />
+					<rect x="17" y="2" width="2" height="1" fill="var(--cloud-hi)" />
+					<rect x="3" y="3" width="2" height="1" fill="var(--cloud-hi)" />
+					<rect x="5" y="3" width="14" height="1" fill="var(--cloud-body)" />
+					<rect x="19" y="3" width="2" height="1" fill="var(--cloud-hi)" />
+					<rect x="2" y="4" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="3" y="4" width="18" height="1" fill="var(--cloud-body)" />
+					<rect x="21" y="4" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="1" y="5" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="2" y="5" width="20" height="1" fill="var(--cloud-body)" />
+					<rect x="22" y="5" width="1" height="1" fill="var(--cloud-shadow)" />
+					<rect x="1" y="6" width="21" height="1" fill="var(--cloud-body)" />
+					<rect x="22" y="6" width="1" height="1" fill="var(--cloud-shadow)" />
+					<rect x="1" y="7" width="2" height="1" fill="var(--cloud-shadow)" />
+					<rect x="3" y="7" width="17" height="1" fill="var(--cloud-body)" />
+					<rect x="20" y="7" width="3" height="1" fill="var(--cloud-shadow)" />
+					<rect x="2" y="8" width="4" height="1" fill="var(--cloud-shadow)" />
+					<rect x="6" y="8" width="11" height="1" fill="var(--cloud-body)" />
+					<rect x="17" y="8" width="5" height="1" fill="var(--cloud-shadow)" />
+					<rect x="3" y="9" width="18" height="1" fill="var(--cloud-shadow)" />
+					<rect x="4" y="10" width="16" height="1" fill="var(--cloud-deep)" />
+				</svg>
+
+				<svg
+					class="pixel-cloud pixel-drift-right absolute bottom-[6%] left-[3%] w-48 opacity-95 sm:bottom-[8%] sm:left-[6%] sm:w-68 lg:w-80"
+					viewBox="0 0 30 10"
+					shape-rendering="crispEdges"
+				>
+					<rect x="11" y="0" width="6" height="1" fill="var(--cloud-hi)" />
+					<rect x="9" y="1" width="2" height="1" fill="var(--cloud-hi)" />
+					<rect x="11" y="1" width="7" height="1" fill="var(--cloud-body)" />
+					<rect x="18" y="1" width="2" height="1" fill="var(--cloud-hi)" />
+					<rect x="22" y="1" width="3" height="1" fill="var(--cloud-hi)" />
+					<rect x="5" y="2" width="3" height="1" fill="var(--cloud-hi)" />
+					<rect x="8" y="2" width="13" height="1" fill="var(--cloud-body)" />
+					<rect x="21" y="2" width="5" height="1" fill="var(--cloud-body)" />
+					<rect x="26" y="2" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="3" y="3" width="2" height="1" fill="var(--cloud-hi)" />
+					<rect x="5" y="3" width="22" height="1" fill="var(--cloud-body)" />
+					<rect x="27" y="3" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="2" y="4" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="3" y="4" width="25" height="1" fill="var(--cloud-body)" />
+					<rect x="28" y="4" width="1" height="1" fill="var(--cloud-shadow)" />
+					<rect x="1" y="5" width="27" height="1" fill="var(--cloud-body)" />
+					<rect x="28" y="5" width="1" height="1" fill="var(--cloud-shadow)" />
+					<rect x="1" y="6" width="3" height="1" fill="var(--cloud-shadow)" />
+					<rect x="4" y="6" width="21" height="1" fill="var(--cloud-body)" />
+					<rect x="25" y="6" width="4" height="1" fill="var(--cloud-shadow)" />
+					<rect x="2" y="7" width="5" height="1" fill="var(--cloud-shadow)" />
+					<rect x="7" y="7" width="15" height="1" fill="var(--cloud-body)" />
+					<rect x="22" y="7" width="6" height="1" fill="var(--cloud-shadow)" />
+					<rect x="3" y="8" width="24" height="1" fill="var(--cloud-shadow)" />
+					<rect x="5" y="9" width="20" height="1" fill="var(--cloud-deep)" />
+				</svg>
+
+				<svg
+					class="pixel-cloud pixel-drift-left absolute bottom-[12%] left-[44%] hidden w-28 opacity-75 sm:block lg:w-36"
+					viewBox="0 0 14 7"
+					shape-rendering="crispEdges"
+				>
+					<rect x="5" y="0" width="4" height="1" fill="var(--cloud-hi)" />
+					<rect x="3" y="1" width="2" height="1" fill="var(--cloud-hi)" />
+					<rect x="5" y="1" width="4" height="1" fill="var(--cloud-body)" />
+					<rect x="9" y="1" width="2" height="1" fill="var(--cloud-hi)" />
+					<rect x="2" y="2" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="3" y="2" width="8" height="1" fill="var(--cloud-body)" />
+					<rect x="11" y="2" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="1" y="3" width="11" height="1" fill="var(--cloud-body)" />
+					<rect x="12" y="3" width="1" height="1" fill="var(--cloud-shadow)" />
+					<rect x="1" y="4" width="2" height="1" fill="var(--cloud-shadow)" />
+					<rect x="3" y="4" width="7" height="1" fill="var(--cloud-body)" />
+					<rect x="10" y="4" width="3" height="1" fill="var(--cloud-shadow)" />
+					<rect x="2" y="5" width="10" height="1" fill="var(--cloud-shadow)" />
+					<rect x="3" y="6" width="8" height="1" fill="var(--cloud-deep)" />
+				</svg>
+
+				<svg
+					class="pixel-cloud pixel-drift-left-slow absolute right-[3%] bottom-[8%] w-44 opacity-90 sm:right-[7%] sm:bottom-[10%] sm:w-64 lg:w-72"
+					viewBox="0 0 30 10"
+					shape-rendering="crispEdges"
+				>
+					<rect x="11" y="0" width="6" height="1" fill="var(--cloud-hi)" />
+					<rect x="9" y="1" width="2" height="1" fill="var(--cloud-hi)" />
+					<rect x="11" y="1" width="7" height="1" fill="var(--cloud-body)" />
+					<rect x="18" y="1" width="2" height="1" fill="var(--cloud-hi)" />
+					<rect x="22" y="1" width="3" height="1" fill="var(--cloud-hi)" />
+					<rect x="5" y="2" width="3" height="1" fill="var(--cloud-hi)" />
+					<rect x="8" y="2" width="13" height="1" fill="var(--cloud-body)" />
+					<rect x="21" y="2" width="5" height="1" fill="var(--cloud-body)" />
+					<rect x="26" y="2" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="3" y="3" width="2" height="1" fill="var(--cloud-hi)" />
+					<rect x="5" y="3" width="22" height="1" fill="var(--cloud-body)" />
+					<rect x="27" y="3" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="2" y="4" width="1" height="1" fill="var(--cloud-hi)" />
+					<rect x="3" y="4" width="25" height="1" fill="var(--cloud-body)" />
+					<rect x="28" y="4" width="1" height="1" fill="var(--cloud-shadow)" />
+					<rect x="1" y="5" width="27" height="1" fill="var(--cloud-body)" />
+					<rect x="28" y="5" width="1" height="1" fill="var(--cloud-shadow)" />
+					<rect x="1" y="6" width="3" height="1" fill="var(--cloud-shadow)" />
+					<rect x="4" y="6" width="21" height="1" fill="var(--cloud-body)" />
+					<rect x="25" y="6" width="4" height="1" fill="var(--cloud-shadow)" />
+					<rect x="2" y="7" width="5" height="1" fill="var(--cloud-shadow)" />
+					<rect x="7" y="7" width="15" height="1" fill="var(--cloud-body)" />
+					<rect x="22" y="7" width="6" height="1" fill="var(--cloud-shadow)" />
+					<rect x="3" y="8" width="24" height="1" fill="var(--cloud-shadow)" />
+					<rect x="5" y="9" width="20" height="1" fill="var(--cloud-deep)" />
+				</svg>
+			</div>
+
+			<div class="relative z-10 flex w-full flex-col items-center justify-center gap-4 text-center">
+				<h1
+					class="font-cursive pr-[0.12em] text-5xl leading-tight font-bold tracking-wide text-zinc-900 transition-colors duration-300 sm:text-6xl md:text-7xl lg:text-8xl dark:text-zinc-50"
+				>
+					{title}
+				</h1>
+
+				<p
+					data-hero-subtitle
+					data-es={subtitleEs}
+					data-en={subtitleEn}
+					class="inline-flex items-center justify-center rounded-full border border-zinc-200/90 bg-white/75 py-2 pr-[calc(1rem-0.2em)] pl-4 text-xs leading-none font-medium tracking-[0.2em] text-zinc-700 uppercase backdrop-blur-md transition-colors duration-300 sm:text-sm dark:border-zinc-800/90 dark:bg-zinc-900/75 dark:text-zinc-300"
+				>
+					{subtitleEs}
+				</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.hero-clouds {
+		--cloud-hi: #ffffff;
+		--cloud-body: #ffffff;
+		--cloud-shadow: #e2e8f0;
+		--cloud-deep: #cbd5e1;
+	}
+
+	:global(.dark) .hero-clouds {
+		--cloud-hi: #3f3f46;
+		--cloud-body: #27272a;
+		--cloud-shadow: #18181b;
+		--cloud-deep: #111114;
+	}
+
+	.pixel-cloud {
+		filter: drop-shadow(0 2px 0 rgba(148, 163, 184, 0.22));
+	}
+
+	:global(.dark) .pixel-cloud {
+		filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.45));
+	}
+
+	.pixel-cloud rect {
+		transition: fill 300ms ease;
+	}
+
+	@keyframes pixel-drift-left {
+		0% {
+			transform: translate3d(0, 0, 0);
+		}
+		100% {
+			transform: translate3d(-24px, 0, 0);
+		}
+	}
+
+	@keyframes pixel-drift-right {
+		0% {
+			transform: translate3d(0, 0, 0);
+		}
+		100% {
+			transform: translate3d(24px, 0, 0);
+		}
+	}
+
+	.pixel-drift-left {
+		animation: pixel-drift-left 20s ease-in-out infinite alternate;
+		will-change: transform;
+	}
+
+	.pixel-drift-left-slow {
+		animation: pixel-drift-left 28s ease-in-out infinite alternate;
+		will-change: transform;
+	}
+
+	.pixel-drift-right {
+		animation: pixel-drift-right 22s ease-in-out infinite alternate;
+		will-change: transform;
+	}
+
+	.pixel-drift-right-slow {
+		animation: pixel-drift-right 26s ease-in-out infinite alternate;
+		will-change: transform;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.pixel-drift-left,
+		.pixel-drift-left-slow,
+		.pixel-drift-right,
+		.pixel-drift-right-slow {
+			animation: none;
+		}
+	}
+</style>
+
+<script>
+	const subtitle = document.querySelector<HTMLElement>('[data-hero-subtitle]');
+
+	const syncHeroLang = (lang?: string) => {
+		if (!subtitle) return;
+		const resolved =
+			lang === 'en' || document.documentElement.dataset.lang === 'en'
+				? 'en'
+				: 'es';
+		const nextText =
+			resolved === 'en' ? subtitle.dataset.en : subtitle.dataset.es;
+		if (nextText) {
+			subtitle.textContent = nextText;
+		}
+	};
+
+	syncHeroLang();
+
+	window.addEventListener('portfolio:lang-change', (event) => {
+		const detail = (event as CustomEvent<{ lang?: string }>).detail;
+		syncHeroLang(detail?.lang);
+	});
+</script>
