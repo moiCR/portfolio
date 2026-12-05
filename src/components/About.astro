@@ -1,0 +1,68 @@
+<section id="about" class="flex min-h-dvh w-full items-center justify-center px-6 py-24 sm:px-10">
+	<div class="mx-auto w-full max-w-2xl">
+		<h2
+			data-about-i18n
+			data-es="Sobre mí"
+			data-en="About"
+			class="font-cursive text-4xl leading-tight font-bold tracking-wide text-zinc-900 sm:text-5xl dark:text-zinc-50"
+		>
+			Sobre mí
+		</h2>
+
+		<p
+			data-about-i18n
+			data-es="Soy de Costa Rica y estoy en proceso de graduación en Ingeniería en Sistemas. Disfruto especialmente el desarrollo de aplicaciones de escritorio, priorizando siempre el código limpio, fácil de mantener y las arquitecturas limpias y modulares. Abierto a prácticas o empleo."
+			data-en="I'm from Costa Rica and graduating in Systems Engineering. I especially enjoy building desktop applications, always prioritizing clean, maintainable code and clean, modular architectures. Open to internships or full-time roles."
+			class="mt-6 text-lg leading-relaxed text-zinc-600 sm:text-xl sm:leading-relaxed dark:text-zinc-400"
+		>
+			Soy de Costa Rica y estoy en proceso de graduación en Ingeniería en Sistemas. Disfruto especialmente el desarrollo de aplicaciones de escritorio, priorizando siempre el código limpio, fácil de mantener y las arquitecturas limpias y modulares. Abierto a prácticas o empleo.
+		</p>
+
+		<div
+			class="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-zinc-200/80 pt-5 text-xs font-medium tracking-[0.14em] text-zinc-500 uppercase dark:border-zinc-800/80 dark:text-zinc-400"
+		>
+			<span>Costa Rica</span>
+			<span aria-hidden="true" class="text-zinc-300 dark:text-zinc-700">/</span>
+			<span>Desktop</span>
+			<span aria-hidden="true" class="text-zinc-300 dark:text-zinc-700">/</span>
+			<span data-about-i18n data-es="Código limpio" data-en="Clean Code">
+				Código limpio
+			</span>
+			<span aria-hidden="true" class="text-zinc-300 dark:text-zinc-700">/</span>
+			<span
+				data-about-i18n
+				data-es="Arquitectura modular"
+				data-en="Modular Architecture"
+			>
+				Arquitectura modular
+			</span>
+		</div>
+	</div>
+</section>
+
+<script>
+	const aboutSection = document.getElementById('about');
+	const aboutNodes = aboutSection?.querySelectorAll<HTMLElement>('[data-about-i18n]');
+
+	const syncAboutLang = (lang?: string) => {
+		if (!aboutNodes?.length) return;
+		const resolved =
+			lang === 'en' || document.documentElement.dataset.lang === 'en'
+				? 'en'
+				: 'es';
+
+		aboutNodes.forEach((node) => {
+			const nextText = resolved === 'en' ? node.dataset.en : node.dataset.es;
+			if (nextText) {
+				node.textContent = nextText;
+			}
+		});
+	};
+
+	syncAboutLang();
+
+	window.addEventListener('portfolio:lang-change', (event) => {
+		const detail = (event as CustomEvent<{ lang?: string }>).detail;
+		syncAboutLang(detail?.lang);
+	});
+</script>
