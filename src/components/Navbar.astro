@@ -19,11 +19,17 @@ const iconButton =
 ---
 
 <header class="sticky top-0 z-50 w-full px-4 py-4 sm:px-6">
+	<!-- Desenfoque gaussiano suave detrás de todo el navbar -->
+	<div
+		aria-hidden="true"
+		class="nav-backdrop pointer-events-none absolute inset-x-0 top-0 -bottom-4 z-0 bg-gradient-to-b from-zinc-50/75 via-zinc-50/40 to-transparent dark:from-zinc-950/75 dark:via-zinc-950/40 dark:to-transparent"
+	></div>
+
 	<nav
 		id="navbar"
 		data-scrolled="false"
 		aria-label="Navegación principal"
-		class="nav-root relative mx-auto grid max-w-5xl grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4"
+		class="nav-root relative z-10 mx-auto grid max-w-5xl grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4"
 	>
 		<!-- Fondo unificado del dock al hacer scroll -->
 		<div
@@ -168,6 +174,13 @@ const iconButton =
 </header>
 
 <style>
+	.nav-backdrop {
+		backdrop-filter: blur(16px);
+		-webkit-backdrop-filter: blur(16px);
+		mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+		-webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+	}
+
 	.nav-merged-bg {
 		width: var(--nav-merged-w, 12.5rem);
 		opacity: 0;
