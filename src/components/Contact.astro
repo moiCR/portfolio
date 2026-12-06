@@ -1,0 +1,251 @@
+---
+interface Props {
+	endpoint?: string;
+}
+
+const { endpoint = 'https://contact.moicr.dev' } = Astro.props;
+
+const labelClass =
+	'block text-xs font-medium tracking-[0.14em] text-zinc-400 uppercase dark:text-zinc-500';
+
+const inputClass =
+	'mt-2 w-full border-b border-zinc-200 bg-transparent py-2 text-sm text-zinc-900 placeholder:text-zinc-400 transition-colors focus:border-zinc-900 focus:outline-none sm:text-base dark:border-zinc-800 dark:text-zinc-100 dark:placeholder:text-zinc-600 dark:focus:border-zinc-100';
+---
+
+<section id="contact" class="flex h-dvh w-full shrink-0 flex-col overflow-y-auto px-6 py-24 sm:px-10">
+	<div class="mx-auto my-auto w-full max-w-2xl">
+		<h2
+			data-contact-i18n
+			data-es="Contacto"
+			data-en="Contact"
+			class="font-cursive text-4xl leading-tight font-bold tracking-wide text-zinc-900 sm:text-5xl dark:text-zinc-50"
+		>
+			Contacto
+		</h2>
+
+		<form
+			id="contact-form"
+			data-endpoint={endpoint}
+			class="mt-8 space-y-6"
+			novalidate
+		>
+			<input
+				type="text"
+				name="website"
+				tabindex="-1"
+				autocomplete="off"
+				aria-hidden="true"
+				class="hidden"
+			/>
+
+			<div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+				<div>
+					<label for="contact-name" data-contact-i18n data-es="Nombre" data-en="Name" class={labelClass}>
+						Nombre
+					</label>
+					<input
+						id="contact-name"
+						name="name"
+						type="text"
+						required
+						minlength="2"
+						maxlength="100"
+						autocomplete="name"
+						data-placeholder-es="Tu nombre"
+						data-placeholder-en="Your name"
+						placeholder="Tu nombre"
+						class={inputClass}
+					/>
+				</div>
+
+				<div>
+					<label for="contact-email" data-contact-i18n data-es="Correo" data-en="Email" class={labelClass}>
+						Correo
+					</label>
+					<input
+						id="contact-email"
+						name="email"
+						type="email"
+						required
+						maxlength="254"
+						autocomplete="email"
+						data-placeholder-es="tu@correo.com"
+						data-placeholder-en="you@example.com"
+						placeholder="tu@correo.com"
+						class={inputClass}
+					/>
+				</div>
+			</div>
+
+			<div>
+				<label for="contact-message" data-contact-i18n data-es="Mensaje" data-en="Message" class={labelClass}>
+					Mensaje
+				</label>
+				<textarea
+					id="contact-message"
+					name="message"
+					rows="4"
+					required
+					minlength="5"
+					maxlength="4000"
+					data-placeholder-es="Cuéntame sobre tu proyecto o propuesta..."
+					data-placeholder-en="Tell me about your project or inquiry..."
+					placeholder="Cuéntame sobre tu proyecto o propuesta..."
+					class={`${inputClass} resize-none`}
+				></textarea>
+			</div>
+
+			<div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+				<button
+					type="submit"
+					data-contact-submit
+					data-contact-i18n
+					data-es="Enviar mensaje"
+					data-en="Send message"
+					class="cursor-pointer rounded-full bg-zinc-900 px-6 py-2.5 text-xs font-medium tracking-[0.14em] text-zinc-50 uppercase transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-950"
+				>
+					Enviar mensaje
+				</button>
+
+				<p
+					id="contact-status"
+					role="status"
+					aria-live="polite"
+					class="text-xs font-medium text-zinc-500 dark:text-zinc-400"
+				></p>
+			</div>
+		</form>
+	</div>
+</section>
+
+<script>
+	const contactSection = document.getElementById('contact');
+	const contactNodes = contactSection?.querySelectorAll<HTMLElement>('[data-contact-i18n]');
+	const placeholderNodes = contactSection?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+		'[data-placeholder-es]'
+	);
+	const form = document.getElementById('contact-form') as HTMLFormElement | null;
+	const submitBtn = form?.querySelector<HTMLButtonElement>('[data-contact-submit]') ?? null;
+	const statusEl = document.getElementById('contact-status');
+	const messageEl = document.getElementById('contact-message') as HTMLTextAreaElement | null;
+
+	const getLang = (lang?: string): 'es' | 'en' =>
+		lang === 'en' || document.documentElement.dataset.lang === 'en' ? 'en' : 'es';
+
+	const messages = {
+		es: {
+			invalidName: 'Ingresa tu nombre (mínimo 2 caracteres).',
+			invalidEmail: 'Ingresa un correo válido.',
+			invalidMessage: 'Escribe un mensaje (mínimo 5 caracteres).',
+			sending: 'Enviando...',
+			sent: 'Mensaje enviado.',
+			error: 'No se pudo enviar. Inténtalo de nuevo.',
+		},
+		en: {
+			invalidName: 'Please enter your name (at least 2 characters).',
+			invalidEmail: 'Please enter a valid email address.',
+			invalidMessage: 'Please write a message (at least 5 characters).',
+			sending: 'Sending...',
+			sent: 'Message sent.',
+			error: 'Could not send. Please try again.',
+		},
+	} as const;
+
+	const syncContactLang = (lang?: string) => {
+		const resolved = getLang(lang);
+
+		contactNodes?.forEach((node) => {
+			if (node === submitBtn && submitBtn.disabled) return;
+			const nextText = resolved === 'en' ? node.dataset.en : node.dataset.es;
+			if (nextText) {
+				node.textContent = nextText;
+			}
+		});
+
+		placeholderNodes?.forEach((node) => {
+			const nextPlaceholder =
+				resolved === 'en' ? node.dataset.placeholderEn : node.dataset.placeholderEs;
+			if (nextPlaceholder) {
+				node.placeholder = nextPlaceholder;
+			}
+		});
+	};
+
+	syncContactLang();
+
+	window.addEventListener('portfolio:lang-change', (event) => {
+		const detail = (event as CustomEvent<{ lang?: string }>).detail;
+		syncContactLang(detail?.lang);
+	});
+
+	messageEl?.addEventListener('wheel', (event) => {
+		if (messageEl.scrollHeight <= messageEl.clientHeight) return;
+		const atTop = messageEl.scrollTop <= 0 && event.deltaY < 0;
+		const atBottom =
+			messageEl.scrollTop + messageEl.clientHeight >= messageEl.scrollHeight - 1 &&
+			event.deltaY > 0;
+		if (!atTop && !atBottom) {
+			event.stopPropagation();
+		}
+	});
+
+	const setStatus = (text: string, isError = false) => {
+		if (!statusEl) return;
+		statusEl.textContent = text;
+		statusEl.className = isError
+			? 'text-xs font-medium text-red-600 dark:text-red-400'
+			: 'text-xs font-medium text-zinc-500 dark:text-zinc-400';
+	};
+
+	form?.addEventListener('submit', async (event) => {
+		event.preventDefault();
+		if (!form || !submitBtn) return;
+
+		const lang = getLang();
+		const t = messages[lang];
+		const data = new FormData(form);
+
+		const name = String(data.get('name') ?? '').trim();
+		const email = String(data.get('email') ?? '').trim();
+		const message = String(data.get('message') ?? '').trim();
+		const website = String(data.get('website') ?? '').trim();
+
+		if (name.length < 2 || name.length > 100) {
+			setStatus(t.invalidName, true);
+			return;
+		}
+		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+			setStatus(t.invalidEmail, true);
+			return;
+		}
+		if (message.length < 5 || message.length > 4000) {
+			setStatus(t.invalidMessage, true);
+			return;
+		}
+
+		const endpoint = form.dataset.endpoint || 'https://contact.moicr.dev';
+		submitBtn.disabled = true;
+		submitBtn.textContent = t.sending;
+		setStatus('');
+
+		try {
+			const res = await fetch(endpoint, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ name, email, message, website }),
+			});
+
+			if (!res.ok) {
+				throw new Error(`HTTP ${res.status}`);
+			}
+
+			form.reset();
+			setStatus(t.sent);
+		} catch {
+			setStatus(t.error, true);
+		} finally {
+			submitBtn.disabled = false;
+			syncContactLang();
+		}
+	});
+</script>

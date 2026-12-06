@@ -1,0 +1,33 @@
+{
+	"name": "portfolio-contact",
+	"main": "src/index.js",
+	"compatibility_date": "2026-12-05",
+	"observability": {
+		"enabled": true,
+		"logs": {
+			"enabled": true,
+			"invocation_logs": true
+		},
+		"traces": {
+			"enabled": true
+		}
+	},
+	"routes": [
+		{
+			"pattern": "contact.moicr.dev",
+			"custom_domain": true
+		}
+	],
+	"send_email": [
+		{
+			"name": "EMAIL"
+		}
+	],
+	"vars": {
+		"ALLOWED_ORIGINS": "https://moicr.dev,https://www.moicr.dev,http://localhost:4321",
+		"FROM_EMAIL": "contact@moicr.dev",
+		"FROM_NAME": "Portafolio moicr.dev"
+	}
+	// Guarda tu correo destino como secreto de Cloudflare (nunca en git):
+	// npx wrangler secret put CONTACT_TO
+}
