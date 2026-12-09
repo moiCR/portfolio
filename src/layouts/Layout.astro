@@ -1,73 +1,97 @@
 ---
-import '../styles/global.css';
+import "../styles/global.css";
 
 interface Props {
-	title?: string;
-	description?: string;
+    title?: string;
+    description?: string;
 }
 
 const {
-	title = 'Moisés Marenco — Full Stack Developer',
-	description = 'Portafolio de Moisés Marenco, estudiante de Ingeniería en Sistemas en Costa Rica enfocado en aplicaciones de escritorio, código limpio y arquitecturas modulares.',
+    title = "Moisés Marenco — Full Stack Developer",
+    description = "Portafolio de Moisés Marenco, estudiante de Ingeniería en Sistemas en Costa Rica enfocado en aplicaciones de escritorio, código limpio y arquitecturas modulares.",
 } = Astro.props;
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const canonical = Astro.url.href;
+const ogImage = "https://moicr.dev/og-image.png";
 ---
 
 <!doctype html>
 <html lang="es">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg?v=2`} />
-		<meta name="generator" content={Astro.generator} />
-		<title>{title}</title>
-		<meta name="description" content={description} />
-		<meta name="author" content="Moisés Marenco" />
-		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa" />
-		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#09090b" />
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link
+            rel="icon"
+            type="image/svg+xml"
+            href={`${base}/favicon.svg?v=2`}
+        />
+        <link rel="canonical" href={canonical} />
+        <meta name="generator" content={Astro.generator} />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta name="author" content="Moisés Marenco" />
+        <meta
+            name="theme-color"
+            media="(prefers-color-scheme: light)"
+            content="#fafafa"
+        />
+        <meta
+            name="theme-color"
+            media="(prefers-color-scheme: dark)"
+            content="#09090b"
+        />
 
-		<meta property="og:type" content="website" />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
-		<meta property="og:locale" content="es_CR" />
-		<meta property="og:locale:alternate" content="en_US" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="MoiCR" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:alt" content="Portfolio de Moisés Marenco" />
+        <meta property="og:locale" content="es_CR" />
 
-		<meta name="twitter:card" content="summary" />
-		<meta name="twitter:title" content={title} />
-		<meta name="twitter:description" content={description} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={ogImage} />
 
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap"
-		/>
-		<script is:inline>
-			(() => {
-				let theme = null;
-				let lang = null;
-				try {
-					theme = localStorage.getItem('theme');
-					lang = localStorage.getItem('lang');
-				} catch {}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap"
+        />
+        <script is:inline>
+            (() => {
+                let theme = null;
+                let lang = null;
+                try {
+                    theme = localStorage.getItem("theme");
+                    lang = localStorage.getItem("lang");
+                } catch {}
 
-				const resolvedTheme =
-					theme === 'dark' || theme === 'light'
-						? theme
-						: window.matchMedia('(prefers-color-scheme: dark)').matches
-							? 'dark'
-							: 'light';
+                const resolvedTheme =
+                    theme === "dark" || theme === "light"
+                        ? theme
+                        : window.matchMedia("(prefers-color-scheme: dark)")
+                                .matches
+                          ? "dark"
+                          : "light";
 
-				document.documentElement.classList.toggle('dark', resolvedTheme === 'dark');
+                document.documentElement.classList.toggle(
+                    "dark",
+                    resolvedTheme === "dark",
+                );
 
-				const resolvedLang = lang === 'es' || lang === 'en' ? lang : 'es';
-				document.documentElement.lang = resolvedLang;
-				document.documentElement.dataset.lang = resolvedLang;
-			})();
-		</script>
-	</head>
-	<body class="min-h-dvh w-full bg-zinc-50 text-zinc-900 antialiased transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-100">
-		<slot />
-	</body>
+                const resolvedLang =
+                    lang === "es" || lang === "en" ? lang : "es";
+                document.documentElement.lang = resolvedLang;
+                document.documentElement.dataset.lang = resolvedLang;
+            })();
+        </script>
+    </head>
+    <body class="min-h-dvh w-full bg-zinc-50 text-zinc-900 antialiased transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-100">
+        <slot />
+    </body>
 </html>
