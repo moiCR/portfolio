@@ -28,6 +28,4 @@
 		"FROM_EMAIL": "contact@moicr.dev",
 		"FROM_NAME": "Portafolio moicr.dev"
 	}
-	// Guarda tu correo destino como secreto de Cloudflare (nunca en git):
-	// npx wrangler secret put CONTACT_TO
 }
